@@ -1,9 +1,9 @@
 # KingCard
-This repo is a university project from my class develop web and apps.
-Author: Pablo Piqueras Moreno
-PHP Version: 8.4
-User BD: root
-Pass BD: (empty)
+This repo is a university project from my class develop web and apps, los datos usados en este poryecto han sido generados por IA.
+- Author: Pablo Piqueras Moreno
+- PHP Version: 8.4
+- User BD: root
+-Pass BD: (empty)
 
 Ruta de acceso: http://localhost/christmas
 
@@ -11,5 +11,46 @@ Usuarios de prueba:
 - melchor / reyes2026
 - gaspar / reyes2026
 - baltasar / reyes2026
-- (niño con carta) usuario / contraseña
-- (niño sin carta) usuario / contraseña
+- (niño con carta) aurora / aurora123
+- (niño sin carta) pablo / pablo123
+
+
+## Cómo se comunican los archivos
+
+```mermaid
+flowchart TD
+    index[index.php<br/>portada] --> login[login.php<br/>formulario de login]
+    index --> registro[registro.php<br/>alta de niño/a]
+    registro -- "password_hash() + INSERT" --> login
+
+    login -- "password_verify()<br/>rol = nino" --> carta[carta.php<br/>crear / editar carta]
+    login -- "password_verify()<br/>rol = rey" --> reyes[reyes.php<br/>ver todas las cartas]
+
+    carta --> logout[logout.php<br/>session_destroy]
+    reyes --> logout
+    logout --> login
+
+    subgraph Datos
+        conexion[conexion.php<br/>$conexion = new mysqli]
+        db[(MySQL: christmas<br/>usuarios · cartas)]
+        conexion --> db
+    end
+
+    registro -. require .-> conexion
+    login -. require .-> conexion
+    carta -. require .-> conexion
+    reyes -. require .-> conexion
+
+    css[style/style.css] -. link .-> index & login & registro & carta & reyes
+```
+
+| Archivo           | Qué hace                                                                                      | Tablas que usa                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `conexion.php`    | Único punto de conexión a la BD (host, usuario, contraseña, nombre de BD)                     | —                                                                 |
+| `index.php`       | Portada: enlaces a login y registro                                                           | —                                                                 |
+| `registro.php`    | Alta de niño/a; guarda la contraseña con `password_hash()`                                    | `usuarios` (INSERT)                                               |
+| `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol` | `usuarios` (SELECT)                                               |
+| `carta.php`       | Si el niño ya tiene carta, la carga para editarla (UPDATE); si no, la crea (INSERT)           | `cartas`                                                          |
+| `reyes.php`       | Solo para `rol = rey`: lista niños y cartas, sin la contraseña                                | `usuarios` LEFT JOIN `cartas` (salen también los niños sin carta) |
+| `logout.php`      | Cierra la sesión y vuelve al login                                                            | —                                                                 |
+| `style/style.css` | Estilos navideños comunes a todas las páginas                                                 | —                                                                 |

@@ -1,7 +1,10 @@
--- Base de datos: Carta a los Reyes Magos
-DROP DATABASE IF EXISTS christmas;
-CREATE DATABASE christmas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE christmas;
+CREATE DATABASE IF NOT EXISTS christmas;
+
+USE christmas; 
+
+DROP TABLE IF EXISTS cartas;
+DROP TABLE IF EXISTS usuarios;
+
 
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
