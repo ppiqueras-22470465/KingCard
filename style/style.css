@@ -1,0 +1,235 @@
+/* Tipografías navideñas (si no hay internet se usan las de respaldo) */
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap');
+
+:root {
+    --rojo: #c0392b;
+    --rojo-oscuro: #922b21;
+    --verde: #1e6b3a;
+    --dorado: #f4c542;
+    --gris: #eceff1;
+    --texto: #2c3e50;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Fondo navideño: copos de nieve sobre cielo nocturno, sin imágenes */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    font-family: 'Nunito', Arial, sans-serif;
+    color: var(--texto);
+    background-color: #0b2545;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .9) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 255, 255, .6) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, .8) 1.5px, transparent 2.5px),
+        linear-gradient(180deg, #0b2545 0%, #13315c 60%, #1e6b3a 100%);
+    background-size: 120px 120px, 70px 70px, 190px 190px, 100% 100%;
+    background-position: 0 0, 35px 20px, 60px 90px, 0 0;
+    background-attachment: fixed;
+    animation: nieve 20s linear infinite;
+}
+
+@keyframes nieve {
+    to {
+        background-position: 0 1200px, 35px 720px, 60px 1990px, 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}
+
+/* Ilustración de los Reyes Magos camino de Belén (login) */
+.escena {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+/* Pie de página con los Reyes Magos a todo el ancho (registro) */
+.pie {
+    display: block;
+    width: calc(100% + 2rem);
+    /* la altura crece con el ancho (proporción 1200x180) para no recortar la estrella */
+    height: clamp(120px, min(15vw, 22vh), 280px);
+    /* auto arriba lo empuja al fondo; los negativos anulan el padding del body */
+    margin: auto -1rem -2rem;
+}
+
+/* Recuadro gris con todo el contenido */
+main {
+    width: 100%;
+    max-width: 480px;
+    background: var(--gris);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-top: 10px solid var(--rojo);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    position: relative;
+}
+
+/* Lacito decorativo encima del recuadro */
+main::before {
+    content: '🎁';
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+}
+
+h1 {
+    font-family: 'Mountains of Christmas', 'Comic Sans MS', cursive;
+    color: var(--rojo);
+    text-align: center;
+    font-size: 2rem;
+    margin: .5rem 0 1.5rem;
+}
+
+/* Registro: recuadro más ancho y campos en dos columnas para que quepa sin scroll */
+main.ancho {
+    max-width: 640px;
+    padding: 1.2rem 2rem;
+    margin-bottom: 0;
+}
+
+main.ancho label {
+    margin: .5rem 0 .25rem;
+}
+
+main.ancho input {
+    padding: .55rem .9rem;
+}
+
+main.ancho button {
+    margin-top: 1rem;
+}
+
+main.ancho > p {
+    margin: .8rem 0 0;
+}
+
+main.ancho h1 {
+    font-size: 1.7rem;
+    margin-bottom: .8rem;
+}
+
+form.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+form.dos-columnas button {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+    form.dos-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 700;
+    color: var(--verde);
+    margin: .8rem 0 .3rem;
+}
+
+input,
+textarea,
+select {
+    font: inherit;
+    padding: .7rem .9rem;
+    border: 2px solid #b0bec5;
+    border-radius: 12px;
+    background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(30, 107, 58, .25);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 1.5rem;
+    padding: .9rem;
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--rojo);
+    border: none;
+    border-bottom: 4px solid var(--rojo-oscuro);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .1s, background .2s;
+}
+
+button:hover {
+    background: var(--rojo-oscuro);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Enlaces y mensajes */
+a {
+    color: var(--verde);
+    font-weight: 700;
+}
+
+main > p {
+    text-align: center;
+}
+
+.error {
+    background: #fdecea;
+    color: var(--rojo-oscuro);
+    border-left: 5px solid var(--rojo);
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.ok {
+    background: #e8f5e9;
+    color: var(--verde);
+    border-left: 5px solid var(--verde);
+    padding: .7rem 1rem;
+    border-radius: 8px;
+}
