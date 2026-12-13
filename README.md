@@ -19,8 +19,8 @@ Usuarios de prueba:
 
 ```mermaid
 flowchart TD
-    index[index.php<br/>portada] --> login[login.php<br/>formulario de login]
-    index --> registro[registro.php<br/>alta de niño/a]
+    index[index.php<br/>redirige] -- "header Location" --> login[login.php<br/>formulario de login]
+    login <-- "enlace" --> registro[registro.php<br/>alta de niño/a]
     registro -- "password_hash() + INSERT" --> login
 
     login -- "password_verify()<br/>rol = nino" --> carta[carta.php<br/>crear / editar carta]
@@ -41,13 +41,13 @@ flowchart TD
     carta -. require .-> conexion
     reyes -. require .-> conexion
 
-    css[style/style.css] -. link .-> index & login & registro & carta & reyes
+    css[style/style.css] -. link .-> login & registro & carta & reyes
 ```
 
 | Archivo           | Qué hace                                                                                      | Tablas que usa                                                    |
 | ----------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `conexion.php`    | Único punto de conexión a la BD (host, usuario, contraseña, nombre de BD)                     | —                                                                 |
-| `index.php`       | Portada: enlaces a login y registro                                                           | —                                                                 |
+| `index.php`       | Punto de entrada: redirige a `login.php`                                                      | —                                                                 |
 | `registro.php`    | Alta de niño/a; guarda la contraseña con `password_hash()`                                    | `usuarios` (INSERT)                                               |
 | `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol` | `usuarios` (SELECT)                                               |
 | `carta.php`       | Si el niño ya tiene carta, la carga para editarla (UPDATE); si no, la crea (INSERT)           | `cartas`                                                          |

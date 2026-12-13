@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice">
+  <!-- Versión ancha para pie de página: "slice" rellena todo el ancho y recorta el cielo, nunca el suelo -->
+  <style>
+    .silueta { fill: #061a33; }
+    .oro { fill: #f4c542; }
+    .estrella { animation: brillo 2.5s ease-in-out infinite; transform-origin: 790px 72px; }
+    .camello { animation: paso 1.2s ease-in-out infinite; }
+    .c2 { animation-delay: .4s; }
+    .c3 { animation-delay: .8s; }
+    @keyframes brillo { 50% { opacity: .6; transform: scale(.9); } }
+    @keyframes paso { 50% { transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) { .estrella, .camello { animation: none; } }
+  </style>
+
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".35" stop-color="#7b4f8a" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#7b4f8a"/>
+      <stop offset="1" stop-color="#f0a04b"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#f4c542" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rey montado en camello, mirando a la derecha; las patas tocan el suelo en y=80 -->
+    <g id="rey-camello">
+      <g class="silueta">
+        <rect x="12" y="46" width="5" height="34" rx="2"/>
+        <rect x="23" y="48" width="5" height="32" rx="2"/>
+        <rect x="52" y="48" width="5" height="32" rx="2"/>
+        <rect x="63" y="46" width="5" height="34" rx="2"/>
+        <path d="M6 52 Q2 34 22 32 Q32 12 47 26 Q62 28 70 42 L70 54 Q40 60 6 52 Z"/>
+        <path d="M64 46 Q78 42 79 22 L91 18 Q97 21 95 26 L87 27 Q86 46 70 54 Z"/>
+        <path d="M6 44 Q0 50 2 60" stroke="#061a33" stroke-width="2" fill="none"/>
+        <path d="M30 30 L54 30 L46 6 L38 6 Z"/>
+        <circle cx="42" cy="1" r="5.5"/>
+      </g>
+      <polygon class="oro" points="36,-3 36,-11 39,-6 42,-13 45,-6 48,-11 48,-3"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="180" fill="url(#cielo)"/>
+
+  <!-- Estrella de Belén con su estela -->
+  <circle cx="790" cy="72" r="30" fill="url(#halo)"/>
+  <g class="estrella">
+    <polygon class="oro" points="790,54 795,67 808,72 795,77 790,90 785,77 772,72 785,67"/>
+  </g>
+  <path d="M783 78 L670 122" stroke="#f4c542" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Belén: casitas y portal -->
+  <g class="silueta">
+    <rect x="720" y="112" width="34" height="42"/>
+    <path d="M720 112 Q737 90 754 112 Z"/>
+    <rect x="758" y="100" width="40" height="54"/>
+    <rect x="802" y="120" width="30" height="34"/>
+    <path d="M802 120 Q817 102 832 120 Z"/>
+    <rect x="836" y="108" width="26" height="46"/>
+    <path d="M772 154 L772 130 Q778 122 784 130 L784 154 Z" fill="#f4c542" fill-opacity=".85"/>
+  </g>
+
+  <!-- Dunas del desierto a lo largo de todo el pie -->
+  <path class="silueta" d="M0 156 Q100 140 220 150 T460 148 T700 152 T940 146 T1200 152 L1200 180 L0 180 Z"/>
+
+  <!-- Melchor, Gaspar y Baltasar camino de Belén -->
+  <g transform="translate(340 72)"><g class="camello"><use href="#rey-camello"/></g></g>
+  <g transform="translate(450 74)"><g class="camello c2"><use href="#rey-camello"/></g></g>
+  <g transform="translate(560 72)"><g class="camello c3"><use href="#rey-camello"/></g></g>
+</svg>
