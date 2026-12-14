@@ -1,11 +1,17 @@
 # KingCard
 This repo is a university project from my class develop web and apps, los datos usados en este poryecto han sido generados por IA.
-- Author: Pablo Piqueras Moreno
-- PHP Version: 8.4
-- User BD: root
--Pass BD: (empty)
+- Alumno: Pablo Piqueras Moreno
+- Versión de PHP: 8.3 (funciona con cualquier PHP 8)
+- Base de datos: christmas (MariaDB 11.8 / MySQL)
+- Archivo SQL: piqueras_christmas.sql (crea la base de datos, las tablas y los datos de ejemplo)
+- Usuario de conexión a la BD: root
+- Contraseña de conexión a la BD: (vacía)
+- La conexión está en un único archivo: conexion.php
 
 Ruta de acceso: http://localhost/christmas
+
+Nota: además de los datos que pide el enunciado, el registro incluye un "nombre de usuario"
+para que el login sea único (igual que el de los Reyes Magos).
 
 Usuarios de prueba:
 - melchor / reyes2026
@@ -26,6 +32,7 @@ flowchart TD
     login -- "password_verify()<br/>rol = nino" --> carta[carta.php<br/>crear / editar carta]
     login -- "password_verify()<br/>rol = rey" --> reyes[reyes.php<br/>ver todas las cartas]
 
+    carta -- "eliminar cuenta<br/>(confirmación en 2 pasos)" --> login
     carta --> logout[logout.php<br/>session_destroy]
     reyes --> logout
     logout --> login
@@ -50,7 +57,8 @@ flowchart TD
 | `index.php`       | Punto de entrada: redirige a `login.php`                                                      | —                                                                 |
 | `registro.php`    | Alta de niño/a; guarda la contraseña con `password_hash()`                                    | `usuarios` (INSERT)                                               |
 | `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol` | `usuarios` (SELECT)                                               |
-| `carta.php`       | Si el niño ya tiene carta, la carga para editarla (UPDATE); si no, la crea (INSERT)           | `cartas`                                                          |
+| `carta.php`       | Si el niño ya tiene carta, la carga para editarla (UPDATE); si no, la crea (INSERT). Permite eliminar la cuenta con confirmación | `cartas`, `usuarios` (DELETE)                          |
 | `reyes.php`       | Solo para `rol = rey`: lista niños y cartas, sin la contraseña                                | `usuarios` LEFT JOIN `cartas` (salen también los niños sin carta) |
 | `logout.php`      | Cierra la sesión y vuelve al login                                                            | —                                                                 |
 | `style/style.css` | Estilos navideños comunes a todas las páginas                                                 | —                                                                 |
+| `img/belen-pie.svg` | Pie de página: los Reyes Magos camino del belén                                             | —                                                                 |
