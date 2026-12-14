@@ -1,23 +1,39 @@
 <?php
+require 'sesion.php';
 require 'conexion.php';
 
 $error = '';
-$campos = ['nombre', 'apellidos', 'edad', 'direccion', 'usuario'];
-$datos = array_fill_keys($campos, '');
+// Longitud máxima de cada campo, la misma que su columna en la base de datos
+$maximos = ['nombre' => 100, 'apellidos' => 150, 'edad' => 3, 'direccion' => 255, 'usuario' => 50];
+$datos = array_fill_keys(array_keys($maximos), '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    foreach ($campos as $campo) {
-        $datos[$campo] = trim($_POST[$campo] ?? '');
+    foreach ($maximos as $nombre => $maximo) {
+        // strip_tags: igual que en la carta, no se guarda HTML
+        $datos[$nombre] = strip_tags(campo($nombre));
     }
     $password = $_POST['password'] ?? '';
-    $edad = filter_var($datos['edad'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+    $password = is_string($password) ? $password : '';
+    $edad = filter_var($datos['edad'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 120]]);
+    $demasiadoLargo = array_filter($maximos, fn($maximo, $nombre) => mb_strlen($datos[$nombre]) > $maximo, ARRAY_FILTER_USE_BOTH);
 
-    if (in_array('', $datos, true) || $password === '') {
+    if (!csrfValido()) {
+        $error = 'La página ha caducado, vuelve a intentarlo.';
+    } elseif (in_array('', $datos, true) || trim($password) === '') {
         $error = 'Rellena todos los campos.';
+    } elseif ($demasiadoLargo) {
+        $error = 'El campo "' . array_key_first($demasiadoLargo) . '" es demasiado largo.';
     } elseif ($edad === false) {
-        $error = 'La edad debe ser un número entero.';
+        $error = 'La edad debe ser un número entero entre 0 y 120.';
+    } elseif (preg_match('/\s/', $datos['usuario'])) {
+        $error = 'El nombre de usuario no puede tener espacios.';
+    } elseif (strlen($password) < 8 || strlen($password) > 72
+        || !preg_match('/[a-z]/', $password) || !preg_match('/[A-Z]/', $password)
+        || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password)
+        || preg_match('/\s/', $password)) {
+        $error = 'La contraseña debe tener entre 8 y 72 caracteres, sin espacios, con mayúscula, minúscula, número y símbolo.';
     } else {
-        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         $stmt = $conexion->prepare(
             "INSERT INTO usuarios (usuario, password, nombre, apellidos, edad, direccion, rol)
              VALUES (?, ?, ?, ?, ?, ?, 'nino')"
@@ -56,35 +72,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="post" class="dos-columnas">
+            <?= campoCsrf() ?>
             <div class="campo">
                 <label for="nombre">Nombre</label>
-                <input id="nombre" name="nombre" value="<?= htmlspecialchars($datos['nombre']) ?>" required>
+                <input id="nombre" name="nombre" maxlength="100" value="<?= htmlspecialchars($datos['nombre']) ?>" required>
             </div>
 
             <div class="campo">
                 <label for="apellidos">Apellidos</label>
-                <input id="apellidos" name="apellidos" value="<?= htmlspecialchars($datos['apellidos']) ?>" required>
+                <input id="apellidos" name="apellidos" maxlength="150" value="<?= htmlspecialchars($datos['apellidos']) ?>" required>
             </div>
 
             <div class="campo">
                 <label for="edad">Edad</label>
-                <input id="edad" name="edad" type="number" min="0" value="<?= htmlspecialchars($datos['edad']) ?>" required>
+                <input id="edad" name="edad" type="number" min="0" max="120" value="<?= htmlspecialchars($datos['edad']) ?>" required>
             </div>
 
             <div class="campo">
                 <label for="direccion">Dirección</label>
-                <input id="direccion" name="direccion" value="<?= htmlspecialchars($datos['direccion']) ?>" required>
+                <input id="direccion" name="direccion" maxlength="255" value="<?= htmlspecialchars($datos['direccion']) ?>" required>
             </div>
 
             <div class="campo">
                 <label for="usuario">Nombre de usuario</label>
-                <input id="usuario" name="usuario" value="<?= htmlspecialchars($datos['usuario']) ?>" required>
+                <input id="usuario" name="usuario" maxlength="50" pattern="\S+" title="Sin espacios" value="<?= htmlspecialchars($datos['usuario']) ?>" required>
             </div>
 
             <div class="campo">
                 <label for="password">Contraseña</label>
-                <input id="password" name="password" type="password" required>
+                <?= campoPassword('minlength="8" maxlength="72" aria-describedby="ayuda-password"') ?>
             </div>
+
+            <p id="ayuda-password" class="ayuda">La contraseña necesita 8 caracteres o más, sin espacios, con mayúscula, minúscula, número y símbolo.</p>
 
             <button type="submit">Registrarme</button>
         </form>

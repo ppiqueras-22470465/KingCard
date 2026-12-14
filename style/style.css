@@ -297,6 +297,86 @@ main > p.salir {
     margin: 0;
 }
 
+/* Texto de ayuda bajo un campo (ocupa todo el ancho en el registro) */
+.ayuda {
+    grid-column: 1 / -1;
+    font-size: .85rem;
+    margin: .4rem 0 0;
+    color: #607d8b;
+}
+
+/* Ojito para ver la contraseña: va dentro del campo, a la derecha */
+.con-ojo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main .con-ojo input {
+    padding-right: 3rem;
+}
+
+.con-ojo .ojo {
+    position: absolute;
+    right: .4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: .35rem;
+    display: flex;
+    color: #607d8b;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    transition: color .2s, background .2s;
+}
+
+button.ojo:hover,
+button.ojo:focus-visible {
+    color: var(--verde);
+    background: #e8f5e9;
+    transform: translateY(-50%) scale(1.1);
+}
+
+button.ojo:active {
+    transform: translateY(-50%) scale(.95);
+}
+
+.ojo svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* La raya se dibuja al mostrar la contraseña (pulsar otra vez la oculta) */
+.ojo .tachado {
+    stroke-dasharray: 23;
+    stroke-dashoffset: 23;
+    transition: stroke-dashoffset .25s ease;
+}
+
+.ojo[aria-pressed="true"] {
+    color: var(--rojo);
+}
+
+.ojo[aria-pressed="true"] .tachado {
+    stroke-dashoffset: 0;
+}
+
+/* La pupila se encoge un poco al pulsar, como si parpadeara */
+.ojo .pupila {
+    transform-origin: 12px 12px;
+    transition: transform .2s;
+}
+
+.ojo:active .pupila {
+    transform: scaleY(.2);
+}
+
 /* Formularios */
 form {
     display: flex;

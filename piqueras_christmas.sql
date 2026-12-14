@@ -2,6 +2,7 @@ CREATE DATABASE IF NOT EXISTS christmas;
 
 USE christmas; 
 
+DROP TABLE IF EXISTS intentos_login;
 DROP TABLE IF EXISTS cartas;
 DROP TABLE IF EXISTS usuarios;
 
@@ -15,6 +16,13 @@ CREATE TABLE usuarios (
     edad INT NULL,
     direccion VARCHAR(255) NULL,
     rol ENUM('nino', 'rey') NOT NULL DEFAULT 'nino'
+);
+
+-- Intentos de login fallidos por IP: a los 3 fallos se bloquea unos minutos
+CREATE TABLE intentos_login (
+    ip VARCHAR(45) PRIMARY KEY,
+    fallos INT NOT NULL DEFAULT 0,
+    bloqueado_hasta DATETIME NULL
 );
 
 CREATE TABLE cartas (

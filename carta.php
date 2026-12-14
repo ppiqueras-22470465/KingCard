@@ -1,5 +1,5 @@
 <?php
-session_start();
+require 'sesion.php';
 require 'conexion.php';
 
 // Solo pueden entrar niños con sesión; el resto (sin sesión o reyes) va al login
@@ -9,7 +9,9 @@ if (($_SESSION['rol'] ?? '') !== 'nino') {
 }
 
 $id = $_SESSION['id'];
-$accion = $_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST['accion'] ?? 'guardar') : '';
+// Un envío sin el token correcto (por ejemplo, desde otra web) no hace nada
+$csrfMal = $_SERVER['REQUEST_METHOD'] === 'POST' && !csrfValido();
+$accion = $_SERVER['REQUEST_METHOD'] === 'POST' && !$csrfMal ? (campo('accion') ?: 'guardar') : '';
 
 // Paso 2 de la eliminación: ya ha confirmado, se borra la cuenta (su carta se borra sola por ON DELETE CASCADE)
 if ($accion === 'eliminar') {
@@ -22,7 +24,7 @@ if ($accion === 'eliminar') {
 }
 
 $campos = ['contenido', 'regalo1', 'regalo2', 'regalo3'];
-$error = '';
+$error = $csrfMal ? 'La página ha caducado, vuelve a intentarlo.' : '';
 $mensaje = '';
 
 // Carta ya guardada (null si todavía no ha escrito ninguna)
@@ -35,7 +37,7 @@ $carta = $guardada ?? array_fill_keys($campos, '');
 if ($accion === 'guardar') {
     // strip_tags quita cualquier etiqueta HTML o <script> que intenten escribir
     foreach ($campos as $campo) {
-        $carta[$campo] = trim(strip_tags($_POST[$campo] ?? ''));
+        $carta[$campo] = strip_tags(campo($campo));
     }
 
     if (in_array('', $carta, true)) {
@@ -83,6 +85,7 @@ if ($accion === 'guardar') {
         <?php endif; ?>
 
         <form method="post">
+            <?= campoCsrf() ?>
             <label for="contenido">Queridos Reyes Magos:</label>
             <textarea id="contenido" name="contenido" maxlength="5000" required><?= htmlspecialchars($carta['contenido']) ?></textarea>
 
@@ -107,12 +110,14 @@ if ($accion === 'guardar') {
         <?php if ($accion === 'confirmar'): ?>
             <!-- Paso 1 hecho: se pide confirmación antes de borrar -->
             <form method="post" class="confirmar">
+                <?= campoCsrf() ?>
                 <p>¿Seguro que quieres eliminar tu cuenta? También se borrará tu carta y no se puede deshacer.</p>
                 <button type="submit" name="accion" value="eliminar" class="peligro">Sí, eliminar mi cuenta</button>
                 <a href="carta.php">No, cancelar</a>
             </form>
         <?php else: ?>
             <form method="post" class="zona-peligro">
+                <?= campoCsrf() ?>
                 <button type="submit" name="accion" value="confirmar" class="peligro">Eliminar mi cuenta</button>
             </form>
         <?php endif; ?>

@@ -1,5 +1,5 @@
 <?php
-session_start();
+require 'sesion.php';
 require 'conexion.php';
 
 // Solo pueden entrar los Reyes Magos; el resto va al login

@@ -53,10 +53,11 @@ flowchart TD
 
 | Archivo           | Qué hace                                                                                      | Tablas que usa                                                    |
 | ----------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `sesion.php`      | Seguridad común: cookie HttpOnly/SameSite, token anti-CSRF, lectura segura de campos, errores ocultos y campo de contraseña con ojito | —                          |
 | `conexion.php`    | Único punto de conexión a la BD (host, usuario, contraseña, nombre de BD)                     | —                                                                 |
 | `index.php`       | Punto de entrada: redirige a `login.php`                                                      | —                                                                 |
 | `registro.php`    | Alta de niño/a; guarda la contraseña con `password_hash()`                                    | `usuarios` (INSERT)                                               |
-| `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol` | `usuarios` (SELECT)                                               |
+| `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol`. A los 3 fallos bloquea 5 minutos | `usuarios` (SELECT), `intentos_login` |
 | `carta.php`       | Si el niño ya tiene carta, la carga para editarla (UPDATE); si no, la crea (INSERT). Permite eliminar la cuenta con confirmación | `cartas`, `usuarios` (DELETE)                          |
 | `reyes.php`       | Solo para `rol = rey`: lista niños y cartas, sin la contraseña                                | `usuarios` LEFT JOIN `cartas` (salen también los niños sin carta) |
 | `logout.php`      | Cierra la sesión y vuelve al login                                                            | —                                                                 |
