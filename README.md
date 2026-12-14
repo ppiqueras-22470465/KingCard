@@ -1,5 +1,5 @@
 # KingCard
-This repo is a university project from my class develop web and apps, los datos usados en este proyecto han sido generados por IA.
+Este repositorio es una actividad de la universidad de la asignatura "desarrollo web y aplicaciones", los datos usados en este proyecto han sido generados por IA.
 - Alumno: Pablo Piqueras Moreno
 - Versión de PHP: 8.3 (funciona con cualquier PHP 8)
 - Base de datos: christmas (MariaDB 11.8 / MySQL)
