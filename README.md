@@ -1,5 +1,5 @@
 # KingCard
-This repo is a university project from my class develop web and apps, los datos usados en este poryecto han sido generados por IA.
+This repo is a university project from my class develop web and apps, los datos usados en este proyecto han sido generados por IA.
 - Alumno: Pablo Piqueras Moreno
 - Versión de PHP: 8.3 (funciona con cualquier PHP 8)
 - Base de datos: christmas (MariaDB 11.8 / MySQL)
@@ -20,8 +20,12 @@ Usuarios de prueba:
 - (niño con carta) aurora / aurora123
 - (niño sin carta) pablo / pablo123
 
+Nota: por seguridad, tras 3 intentos de login fallidos seguidos se bloquea el acceso durante 5 minutos.
+
 
 ## Cómo se comunican los archivos
+
+> El diagrama Mermaid y la tabla de archivos de esta sección se han generado con IA.
 
 ```mermaid
 flowchart TD
@@ -57,9 +61,10 @@ flowchart TD
 | `conexion.php`    | Único punto de conexión a la BD (host, usuario, contraseña, nombre de BD)                     | —                                                                 |
 | `index.php`       | Punto de entrada: redirige a `login.php`                                                      | —                                                                 |
 | `registro.php`    | Alta de niño/a; guarda la contraseña con `password_hash()`                                    | `usuarios` (INSERT)                                               |
-| `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol`. A los 3 fallos bloquea 5 minutos | `usuarios` (SELECT), `intentos_login` |
+| `login.php`       | Comprueba con `password_verify()`, guarda el usuario en `$_SESSION` y redirige según el `rol`. A los 3 fallos (contados en `$_SESSION`) bloquea 5 minutos | `usuarios` (SELECT) |
 | `carta.php`       | Si el niño ya tiene carta, la carga para editarla (UPDATE); si no, la crea (INSERT). Permite eliminar la cuenta con confirmación | `cartas`, `usuarios` (DELETE)                          |
 | `reyes.php`       | Solo para `rol = rey`: lista niños y cartas, sin la contraseña                                | `usuarios` LEFT JOIN `cartas` (salen también los niños sin carta) |
 | `logout.php`      | Cierra la sesión y vuelve al login                                                            | —                                                                 |
-| `style/style.css` | Estilos navideños comunes a todas las páginas                                                 | —                                                                 |
+| `style/style.css` | Estilos navideños comunes: cada página es una carta con borde de sobre y sello de lacre                                                 | —                                                                 |
 | `img/belen-pie.svg` | Pie de página: los Reyes Magos camino del belén                                             | —                                                                 |
+| `fonts/scriptina.woff` | Tipografía caligráfica Scriptina (Apostrophic Labs) para los títulos y el texto de la carta; el resto usa Lato (Google Fonts) | — |

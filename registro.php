@@ -4,7 +4,8 @@ require 'conexion.php';
 
 $error = '';
 // Longitud máxima de cada campo, la misma que su columna en la base de datos
-$maximos = ['nombre' => 100, 'apellidos' => 150, 'edad' => 3, 'direccion' => 255, 'usuario' => 50];
+// (la edad no tiene: se comprueba con el rango 0-120)
+$maximos = ['nombre' => 100, 'apellidos' => 150, 'edad' => null, 'direccion' => 255, 'usuario' => 50];
 $datos = array_fill_keys(array_keys($maximos), '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -15,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $password = is_string($password) ? $password : '';
     $edad = filter_var($datos['edad'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 120]]);
-    $demasiadoLargo = array_filter($maximos, fn($maximo, $nombre) => mb_strlen($datos[$nombre]) > $maximo, ARRAY_FILTER_USE_BOTH);
+    $demasiadoLargo = array_filter($maximos, fn($maximo, $nombre) => $maximo !== null && mb_strlen($datos[$nombre]) > $maximo, ARRAY_FILTER_USE_BOTH);
 
     if (!csrfValido()) {
         $error = 'La página ha caducado, vuelve a intentarlo.';

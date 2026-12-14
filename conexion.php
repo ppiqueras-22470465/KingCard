@@ -1,5 +1,6 @@
 <?php
-// Variables de entorno de Docker se tiene que cambiar por las que tengas en tu ordenador.
+// No hace falta cambiar nada: en Docker usa sus variables de entorno y, si no existen
+// (XAMPP), usa localhost / root / sin contraseña. Para otros datos, cambia los valores de después de ?:
 $host = getenv('DB_HOST') ?: 'localhost';
 $user = getenv('DB_USER') ?: 'root';
 $pass = getenv('DB_PASSWORD') ?: '';

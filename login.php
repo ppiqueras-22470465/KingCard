@@ -14,18 +14,14 @@ $usuario = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario = campo('usuario');
     $password = $_POST['password'] ?? '';
-    $ip = $_SERVER['REMOTE_ADDR'];
 
-    // ¿Esta conexión está bloqueada por demasiados fallos?
-    $stmt = $conexion->prepare('SELECT CEIL(TIMESTAMPDIFF(SECOND, NOW(), bloqueado_hasta) / 60) FROM intentos_login WHERE ip = ? AND bloqueado_hasta > NOW()');
-    $stmt->bind_param('s', $ip);
-    $stmt->execute();
-    $minutosRestantes = $stmt->get_result()->fetch_row()[0] ?? null;
+    // Los fallos se cuentan en la sesión: ¿sigue bloqueado y cuántos segundos le quedan?
+    $segundosRestantes = ($_SESSION['bloqueado_hasta'] ?? 0) - time();
 
     if (!csrfValido()) {
         $error = 'La página ha caducado, vuelve a intentarlo.';
-    } elseif ($minutosRestantes !== null) {
-        $error = "Demasiados intentos fallidos. Espera $minutosRestantes minuto(s) y vuelve a probar.";
+    } elseif ($segundosRestantes > 0) {
+        $error = 'Demasiados intentos fallidos. Espera ' . ceil($segundosRestantes / 60) . ' minuto(s) y vuelve a probar.';
     } else {
         $stmt = $conexion->prepare('SELECT id, nombre, password, rol FROM usuarios WHERE usuario = ?');
         $stmt->bind_param('s', $usuario);
@@ -36,28 +32,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $correcta = password_verify(is_string($password) ? $password : '', $fila['password'] ?? HASH_FALSO);
 
         if ($fila && $correcta) {
-            $stmt = $conexion->prepare('DELETE FROM intentos_login WHERE ip = ?');
-            $stmt->bind_param('s', $ip);
-            $stmt->execute();
-
+            unset($_SESSION['fallos'], $_SESSION['bloqueado_hasta']);
             session_regenerate_id(true);
             $_SESSION['id'] = $fila['id'];
             $_SESSION['nombre'] = $fila['nombre'];
             $_SESSION['rol'] = $fila['rol'];
         } else {
-            // Suma un fallo; al llegar a MAX_INTENTOS se bloquea la IP unos minutos y el contador vuelve a 0
-            $stmt = $conexion->prepare('INSERT INTO intentos_login (ip, fallos) VALUES (?, 1) ON DUPLICATE KEY UPDATE fallos = fallos + 1');
-            $stmt->bind_param('s', $ip);
-            $stmt->execute();
-            $stmt = $conexion->prepare('UPDATE intentos_login SET fallos = 0, bloqueado_hasta = NOW() + INTERVAL ? MINUTE WHERE ip = ? AND fallos >= ?');
-            $minutos = MINUTOS_BLOQUEO;
-            $max = MAX_INTENTOS;
-            $stmt->bind_param('isi', $minutos, $ip, $max);
-            $stmt->execute();
-
-            $error = $stmt->affected_rows
-                ? 'Demasiados intentos fallidos. Espera ' . MINUTOS_BLOQUEO . ' minutos y vuelve a probar.'
-                : 'Usuario o contraseña incorrectos.';
+            // Suma un fallo; al llegar a MAX_INTENTOS se bloquea unos minutos y el contador vuelve a 0
+            $_SESSION['fallos'] = ($_SESSION['fallos'] ?? 0) + 1;
+            if ($_SESSION['fallos'] >= MAX_INTENTOS) {
+                $_SESSION['fallos'] = 0;
+                $_SESSION['bloqueado_hasta'] = time() + MINUTOS_BLOQUEO * 60;
+                $error = 'Demasiados intentos fallidos. Espera ' . MINUTOS_BLOQUEO . ' minutos y vuelve a probar.';
+            } else {
+                $error = 'Usuario o contraseña incorrectos.';
+            }
         }
     }
 }

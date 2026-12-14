@@ -1,5 +1,4 @@
-<!--Tiene como fin redirigir a la página de login, ya que si alguien entra sin poner nada el Apache va a buscar el archivo index y este lo redirige al login-->
 <?php
+// Si alguien entra en la carpeta sin indicar archivo, Apache abre index.php y este lo manda al login
 header('Location: login.php');
 exit;
-?>

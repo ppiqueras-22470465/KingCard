@@ -1,49 +1,78 @@
-/* Tipografías navideñas (si no hay internet se usan las de respaldo) */
-@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap');
+/* Tipografías: Lato para lo que rellena el usuario, Scriptina (caligrafía) para la carta */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+@font-face {
+    font-family: 'Scriptina';
+    src: url('../fonts/scriptina.woff') format('woff');
+    font-display: swap;
+}
 
 :root {
     --rojo: #c0392b;
     --rojo-oscuro: #922b21;
     --verde: #1e6b3a;
-    --gris: #eceff1;
-    --texto: #2c3e50;
+    --papel: #fdf6e3;
+    --linea: #e4d7b8;
+    --texto: #3b2f2f;
+    --carta: 'Scriptina', 'Brush Script MT', cursive;
 }
 
 * {
     box-sizing: border-box;
 }
 
-/* Fondo navideño: copos de nieve sobre cielo nocturno, sin imágenes */
+/* Fondo: noche estrellada, sin imágenes. Cada capa es un tamaño de estrella repetido
+   con un tamaño de mosaico distinto, así no se ve una cuadrícula */
 body {
     margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     padding: 2rem 1rem;
-    font-family: 'Nunito', Arial, sans-serif;
+    font-family: 'Lato', Arial, sans-serif;
     color: var(--texto);
-    background-color: #0b2545;
+    background-color: #050a1f;
     background-image:
-        radial-gradient(circle, rgba(255, 255, 255, .9) 2px, transparent 3px),
-        radial-gradient(circle, rgba(255, 255, 255, .6) 1px, transparent 2px),
-        radial-gradient(circle, rgba(255, 255, 255, .8) 1.5px, transparent 2.5px),
-        linear-gradient(180deg, #0b2545 0%, #13315c 60%, #1e6b3a 100%);
-    background-size: 120px 120px, 70px 70px, 190px 190px, 100% 100%;
-    background-position: 0 0, 35px 20px, 60px 90px, 0 0;
+        radial-gradient(2px 2px at 23px 41px, #fff, transparent),
+        radial-gradient(2px 2px at 87px 13px, rgba(255, 255, 255, .7), transparent),
+        radial-gradient(3px 3px at 151px 97px, #fff, transparent),
+        radial-gradient(2px 2px at 61px 139px, rgba(255, 240, 200, .8), transparent),
+        radial-gradient(3.5px 3.5px at 199px 53px, rgba(200, 220, 255, .9), transparent),
+        radial-gradient(2px 2px at 131px 181px, rgba(255, 255, 255, .6), transparent),
+        radial-gradient(ellipse at 70% -10%, rgba(80, 100, 200, .25), transparent 60%),
+        linear-gradient(180deg, #050a1f 0%, #0a1638 50%, #16245a 80%, #2a2f6b 100%);
+    background-size: 113px 157px, 173px 109px, 229px 191px, 151px 211px, 307px 263px, 197px 223px, 100% 100%, 100% 100%;
     background-attachment: fixed;
-    animation: nieve 20s linear infinite;
 }
 
-@keyframes nieve {
+/* Segunda capa de estrellas más brillantes que titilan despacio */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3.5px 3.5px at 41px 67px, #fff, transparent),
+        radial-gradient(3px 3px at 173px 29px, rgba(255, 245, 210, .95), transparent),
+        radial-gradient(4.5px 4.5px at 257px 151px, rgba(210, 225, 255, .95), transparent);
+    background-size: 331px 283px, 239px 197px, 419px 367px;
+    animation: titilar 4s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+    from {
+        opacity: .25;
+    }
+
     to {
-        background-position: 0 1200px, 35px 720px, 60px 1990px, 0 0;
+        opacity: 1;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body {
+    body::before {
         animation: none;
     }
 }
@@ -62,34 +91,47 @@ body {
     pointer-events: none;
 }
 
-/* Recuadro gris con todo el contenido */
+/* El recuadro es una carta: papel con renglones y borde de sobre de correo
+   con rayas rojas y verdes (el papel va en padding-box y las rayas en el borde) */
 main {
     width: 100%;
     max-width: 480px;
-    background: var(--gris);
-    border-radius: 20px;
+    border: 10px solid transparent;
+    border-radius: 6px;
     padding: 2rem;
-    border-top: 10px solid var(--rojo);
+    background:
+        repeating-linear-gradient(transparent 0 31px, var(--linea) 31px 32px) padding-box,
+        linear-gradient(var(--papel), var(--papel)) padding-box,
+        repeating-linear-gradient(-45deg, var(--rojo) 0 14px, #fff 14px 22px, var(--verde) 22px 36px, #fff 36px 44px) border-box;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
     position: relative;
 }
 
-/* Lacito decorativo encima del recuadro */
+/* Sello de lacre con corona que cierra la carta */
 main::before {
-    content: '🎁';
+    content: '👑';
     position: absolute;
-    top: -32px;
+    top: -34px;
     left: 50%;
-    transform: translateX(-50%);
-    font-size: 2.5rem;
+    transform: translateX(-50%) rotate(-8deg);
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e0584a, var(--rojo-oscuro) 70%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 0 0 4px rgba(0, 0, 0, .15);
 }
 
 h1 {
-    font-family: 'Mountains of Christmas', 'Comic Sans MS', cursive;
+    font-family: var(--carta);
+    font-weight: normal;
     color: var(--rojo);
     text-align: center;
-    font-size: 2rem;
-    margin: .5rem 0 1.5rem;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin: .8rem 0 1.8rem;
 }
 
 /* Registro: recuadro más ancho y campos en dos columnas para que quepa sin scroll */
@@ -115,8 +157,8 @@ main.ancho>p {
 }
 
 main.ancho h1 {
-    font-size: 1.7rem;
-    margin-bottom: .8rem;
+    font-size: 2.2rem;
+    margin-bottom: 1.4rem;
 }
 
 form.dos-columnas {
@@ -153,11 +195,11 @@ form.dos-columnas button {
     }
 }
 
-/* Panel de los Reyes: cada niño es un desplegable (<details>) */
+/* Panel de los Reyes: cada niño es un sobre desplegable (<details>) */
 .nino {
-    background: #fff;
-    border: 2px solid #b0bec5;
-    border-radius: 12px;
+    background: #fffdf7;
+    border: 2px solid var(--linea);
+    border-radius: 8px;
     margin-top: .8rem;
 }
 
@@ -194,8 +236,8 @@ form.dos-columnas button {
     font-size: .85rem;
     padding: .2rem .7rem;
     border-radius: 999px;
-    background: #eceff1;
-    color: #607d8b;
+    background: #f1e9d6;
+    color: #7a6a55;
     white-space: nowrap;
 }
 
@@ -204,15 +246,19 @@ form.dos-columnas button {
     color: var(--verde);
 }
 
-.nino > :not(summary) {
+.nino> :not(summary) {
     margin-left: 1rem;
     margin-right: 1rem;
 }
 
 .nino h2 {
-    font-size: 1rem;
+    font-family: var(--carta);
+    font-weight: normal;
+    font-size: 1.6rem;
+    line-height: 1.2;
     color: var(--rojo);
-    margin-bottom: .3rem;
+    margin-top: .6rem;
+    margin-bottom: .4rem;
 }
 
 .datos {
@@ -231,9 +277,12 @@ form.dos-columnas button {
     margin: 0;
 }
 
+/* La carta del niño, escrita a mano */
 .texto-carta {
-    font-style: italic;
-    background: #fffaf0;
+    font-family: var(--carta);
+    font-size: 1.45rem;
+    line-height: 1.6;
+    background: var(--papel);
     border-left: 4px solid var(--rojo);
     padding: .6rem .9rem;
     border-radius: 6px;
@@ -249,7 +298,7 @@ form.dos-columnas button {
 .confirmar {
     margin-top: 1.5rem;
     padding-top: 1rem;
-    border-top: 2px dashed #b0bec5;
+    border-top: 2px dashed var(--linea);
     align-items: center;
 }
 
@@ -292,7 +341,7 @@ button.peligro:hover {
 }
 
 /* Enlace de cerrar sesión arriba a la derecha del recuadro */
-main > p.salir {
+main>p.salir {
     text-align: right;
     margin: 0;
 }
@@ -302,7 +351,7 @@ main > p.salir {
     grid-column: 1 / -1;
     font-size: .85rem;
     margin: .4rem 0 0;
-    color: #607d8b;
+    color: #7a6a55;
 }
 
 /* Ojito para ver la contraseña: va dentro del campo, a la derecha */
@@ -324,7 +373,7 @@ main .con-ojo input {
     margin: 0;
     padding: .35rem;
     display: flex;
-    color: #607d8b;
+    color: #7a6a55;
     background: none;
     border: none;
     border-radius: 50%;
@@ -389,13 +438,22 @@ label {
     margin: .8rem 0 .3rem;
 }
 
+/* Lo que escribe el usuario va en Lato */
 input,
 textarea {
     font: inherit;
     padding: .7rem .9rem;
-    border: 2px solid #b0bec5;
-    border-radius: 12px;
-    background: #fff;
+    border: 2px solid var(--linea);
+    border-radius: 8px;
+    background: #fffdf7;
+}
+
+/* "Queridos Reyes Magos:" es el encabezado de la carta */
+label[for="contenido"] {
+    font-family: var(--carta);
+    font-weight: normal;
+    font-size: 1.8rem;
+    color: var(--rojo);
 }
 
 input:focus,
@@ -405,9 +463,14 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(30, 107, 58, .25);
 }
 
+/* El cuadro de la carta tiene renglones que se mueven con el texto */
 textarea {
     min-height: 150px;
     resize: vertical;
+    line-height: 1.75rem;
+    background: repeating-linear-gradient(#fffdf7 0 calc(1.75rem - 1px), var(--linea) calc(1.75rem - 1px) 1.75rem);
+    background-position: 0 .7rem;
+    background-attachment: local;
 }
 
 button {
