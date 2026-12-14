@@ -2,12 +2,6 @@
 session_start();
 require 'conexion.php';
 
-// Si ya hay sesión, a su página
-if (isset($_SESSION['rol'])) {
-    header('Location: ' . ($_SESSION['rol'] === 'rey' ? 'reyes.php' : 'carta.php'));
-    exit;
-}
-
 $error = '';
 $usuario = '';
 
@@ -25,10 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['id'] = $fila['id'];
         $_SESSION['nombre'] = $fila['nombre'];
         $_SESSION['rol'] = $fila['rol'];
-        header('Location: ' . ($fila['rol'] === 'rey' ? 'reyes.php' : 'carta.php'));
-        exit;
+    } else {
+        $error = 'Usuario o contraseña incorrectos.';
     }
-    $error = 'Usuario o contraseña incorrectos.';
+}
+
+// Con sesión (recién iniciada o de antes), cada uno a su página
+if (isset($_SESSION['rol'])) {
+    header('Location: ' . ($_SESSION['rol'] === 'rey' ? 'reyes.php' : 'carta.php'));
+    exit;
 }
 ?>
 <!DOCTYPE html>
@@ -45,6 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main>
         <h1>Carta a los Reyes Magos</h1>
 
+        <?php if (isset($_GET['eliminado'])): ?>
+            <p class="ok">Tu cuenta se ha eliminado. ¡Hasta pronto!</p>
+        <?php endif; ?>
         <?php if ($error): ?>
             <p class="error"><?= htmlspecialchars($error) ?></p>
         <?php endif; ?>

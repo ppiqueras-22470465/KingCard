@@ -10,12 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $datos[$campo] = trim($_POST[$campo] ?? '');
     }
     $password = $_POST['password'] ?? '';
-    $edad = filter_var($datos['edad'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 17]]);
+    $edad = filter_var($datos['edad'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
 
     if (in_array('', $datos, true) || $password === '') {
         $error = 'Rellena todos los campos.';
     } elseif ($edad === false) {
-        $error = 'La edad debe ser un número entre 1 y 17.';
+        $error = 'La edad debe ser un número entero.';
     } else {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $conexion->prepare(
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="campo">
                 <label for="edad">Edad</label>
-                <input id="edad" name="edad" type="number" min="1" max="17" value="<?= htmlspecialchars($datos['edad']) ?>" required>
+                <input id="edad" name="edad" type="number" min="0" value="<?= htmlspecialchars($datos['edad']) ?>" required>
             </div>
 
             <div class="campo">
