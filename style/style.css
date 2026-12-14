@@ -5,7 +5,6 @@
     --rojo: #c0392b;
     --rojo-oscuro: #922b21;
     --verde: #1e6b3a;
-    --dorado: #f4c542;
     --gris: #eceff1;
     --texto: #2c3e50;
 }
@@ -21,7 +20,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 2rem 1rem;
     font-family: 'Nunito', Arial, sans-serif;
     color: var(--texto);
@@ -49,23 +48,18 @@ body {
     }
 }
 
-/* Ilustración de los Reyes Magos camino de Belén (login) */
-.escena {
-    width: 100%;
-    max-width: 600px;
-    margin-bottom: 2.5rem;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-}
-
-/* Pie de página con los Reyes Magos a todo el ancho (registro) */
+/* Pie de página con los Reyes Magos a todo el ancho */
 .pie {
-    display: block;
-    width: calc(100% + 2rem);
-    /* la altura crece con el ancho (proporción 1200x180) para no recortar la estrella */
-    height: clamp(120px, min(15vw, 22vh), 280px);
-    /* auto arriba lo empuja al fondo; los negativos anulan el padding del body */
-    margin: auto -1rem -2rem;
+    /* fijo abajo y detrás del formulario: no ocupa sitio, así nunca provoca scroll */
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    width: 100%;
+    /* misma proporción que el SVG (1200x180) para que no se recorte la estrella */
+    height: max(120px, 15vw);
+    max-height: 45vh;
+    pointer-events: none;
 }
 
 /* Recuadro gris con todo el contenido */
@@ -75,7 +69,6 @@ main {
     background: var(--gris);
     border-radius: 20px;
     padding: 2rem;
-    margin-bottom: 2rem;
     border-top: 10px solid var(--rojo);
     box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
     position: relative;
@@ -103,7 +96,6 @@ h1 {
 main.ancho {
     max-width: 640px;
     padding: 1.2rem 2rem;
-    margin-bottom: 0;
 }
 
 main.ancho label {
@@ -118,7 +110,7 @@ main.ancho button {
     margin-top: 1rem;
 }
 
-main.ancho > p {
+main.ancho>p {
     margin: .8rem 0 0;
 }
 
@@ -148,6 +140,163 @@ form.dos-columnas button {
     }
 }
 
+/* Carta: los tres regalos en fila */
+.regalos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1rem;
+}
+
+@media (max-width: 560px) {
+    .regalos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panel de los Reyes: cada niño es un desplegable (<details>) */
+.nino {
+    background: #fff;
+    border: 2px solid #b0bec5;
+    border-radius: 12px;
+    margin-top: .8rem;
+}
+
+.nino[open] {
+    border-color: var(--verde);
+}
+
+.nino summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Flecha propia: con display:flex el navegador quita la del desplegable */
+.nino summary::before {
+    content: '▸';
+    color: var(--rojo);
+    transition: transform .2s;
+}
+
+.nino[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.nino summary span:first-of-type {
+    flex: 1;
+}
+
+.estado {
+    font-size: .85rem;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    background: #eceff1;
+    color: #607d8b;
+    white-space: nowrap;
+}
+
+.estado.enviada {
+    background: #e8f5e9;
+    color: var(--verde);
+}
+
+.nino > :not(summary) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.nino h2 {
+    font-size: 1rem;
+    color: var(--rojo);
+    margin-bottom: .3rem;
+}
+
+.datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .2rem 1rem;
+    margin-top: 0;
+}
+
+.datos dt {
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.datos dd {
+    margin: 0;
+}
+
+.texto-carta {
+    font-style: italic;
+    background: #fffaf0;
+    border-left: 4px solid var(--rojo);
+    padding: .6rem .9rem;
+    border-radius: 6px;
+}
+
+.lista-regalos {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Eliminar cuenta: botón discreto y caja de confirmación */
+.zona-peligro,
+.confirmar {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px dashed #b0bec5;
+    align-items: center;
+}
+
+button.peligro {
+    margin-top: 0;
+    padding: .5rem 1.2rem;
+    font-size: .95rem;
+    color: var(--rojo-oscuro);
+    background: transparent;
+    border: 2px solid var(--rojo);
+}
+
+button.peligro:hover {
+    color: #fff;
+    background: var(--rojo);
+}
+
+.confirmar {
+    background: #fdecea;
+    border: 2px solid var(--rojo);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.confirmar p {
+    margin-top: 0;
+    font-weight: 700;
+    color: var(--rojo-oscuro);
+}
+
+.confirmar a {
+    margin-top: .8rem;
+}
+
+/* En la confirmación, el botón de borrar va relleno para que quede claro */
+.confirmar button.peligro {
+    color: #fff;
+    background: var(--rojo);
+}
+
+/* Enlace de cerrar sesión arriba a la derecha del recuadro */
+main > p.salir {
+    text-align: right;
+    margin: 0;
+}
+
 /* Formularios */
 form {
     display: flex;
@@ -161,8 +310,7 @@ label {
 }
 
 input,
-textarea,
-select {
+textarea {
     font: inherit;
     padding: .7rem .9rem;
     border: 2px solid #b0bec5;
@@ -171,8 +319,7 @@ select {
 }
 
 input:focus,
-textarea:focus,
-select:focus {
+textarea:focus {
     outline: none;
     border-color: var(--verde);
     box-shadow: 0 0 0 3px rgba(30, 107, 58, .25);
@@ -213,7 +360,7 @@ a {
     font-weight: 700;
 }
 
-main > p {
+main>p {
     text-align: center;
 }
 

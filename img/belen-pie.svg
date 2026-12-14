@@ -3,13 +3,20 @@
   <style>
     .silueta { fill: #061a33; }
     .oro { fill: #f4c542; }
-    .estrella { animation: brillo 2.5s ease-in-out infinite; transform-origin: 790px 72px; }
+    .cal { fill: #f3e6c8; stroke: #c9b48a; stroke-width: 1; }
+    .teja { fill: #b5502f; }
+    .luz { fill: #ffd56b; }
+    .madera { fill: #6b4a2b; }
+    .hoja { fill: #2f6b3a; }
+    .estrella { animation: brillo 2.5s ease-in-out infinite; transform-origin: 790px 50px; }
     .camello { animation: paso 1.2s ease-in-out infinite; }
     .c2 { animation-delay: .4s; }
     .c3 { animation-delay: .8s; }
+    .ventana { animation: vela 3s ease-in-out infinite; }
     @keyframes brillo { 50% { opacity: .6; transform: scale(.9); } }
     @keyframes paso { 50% { transform: translateY(-3px); } }
-    @media (prefers-reduced-motion: reduce) { .estrella, .camello { animation: none; } }
+    @keyframes vela { 50% { opacity: .75; } }
+    @media (prefers-reduced-motion: reduce) { .estrella, .camello, .ventana { animation: none; } }
   </style>
 
   <defs>
@@ -21,6 +28,10 @@
     <radialGradient id="halo">
       <stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/>
       <stop offset="1" stop-color="#f4c542" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="luzPortal">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="1" stop-color="#f0a04b" stop-opacity=".3"/>
     </radialGradient>
 
     <!-- Rey montado en camello, mirando a la derecha; las patas tocan el suelo en y=80 -->
@@ -38,30 +49,121 @@
       </g>
       <polygon class="oro" points="36,-3 36,-11 39,-6 42,-13 45,-6 48,-11 48,-3"/>
     </g>
+
+    <!-- Piezas del belén: todas apoyan en y=0 para colocarlas con translate(x, suelo) -->
+    <!-- Casa encalada con tejado de tejas -->
+    <g id="casa-teja">
+      <rect class="cal" x="0" y="-26" width="40" height="26"/>
+      <polygon class="teja" points="-3,-25 20,-40 43,-25"/>
+      <path class="madera" d="M16 0 V-9 a4 4 0 0 1 8 0 V0 Z"/>
+      <rect class="luz ventana" x="5" y="-20" width="7" height="7"/>
+      <rect class="luz ventana" x="28" y="-20" width="7" height="7"/>
+    </g>
+    <!-- Casa hebrea de azotea plana -->
+    <g id="casa-azotea">
+      <rect class="cal" x="0" y="-40" width="36" height="40"/>
+      <rect x="-2" y="-44" width="40" height="5" fill="#e0cda5"/>
+      <path class="madera" d="M13 0 V-12 a5 5 0 0 1 10 0 V0 Z"/>
+      <path class="luz ventana" d="M5 -24 V-30 a3 3 0 0 1 6 0 V-24 Z"/>
+      <path class="luz ventana" d="M25 -24 V-30 a3 3 0 0 1 6 0 V-24 Z"/>
+    </g>
+    <!-- Palmera -->
+    <g id="palmera">
+      <path d="M0 0 Q-4 -22 3 -44" stroke="#6b4a2b" stroke-width="4" fill="none"/>
+      <g class="hoja">
+        <path d="M3 -44 Q-12 -52 -24 -38 Q-10 -46 3 -41 Z"/>
+        <path d="M3 -44 Q18 -54 30 -40 Q16 -47 3 -41 Z"/>
+        <path d="M3 -44 Q-4 -60 -16 -58 Q-4 -54 2 -43 Z"/>
+        <path d="M3 -44 Q12 -62 24 -58 Q12 -55 4 -43 Z"/>
+      </g>
+    </g>
   </defs>
 
   <rect width="1200" height="180" fill="url(#cielo)"/>
 
   <!-- Estrella de Belén con su estela -->
-  <circle cx="790" cy="72" r="30" fill="url(#halo)"/>
+  <!-- Cola de cometa: ancha junto a la estrella y afilada en la punta, arqueada hacia arriba -->
+  <path class="oro" d="M784 41 Q720 10 640 46 Q718 30 786 60 Z"/>
+  <circle cx="790" cy="50" r="28" fill="url(#halo)"/>
   <g class="estrella">
-    <polygon class="oro" points="790,54 795,67 808,72 795,77 790,90 785,77 772,72 785,67"/>
-  </g>
-  <path d="M783 78 L670 122" stroke="#f4c542" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-
-  <!-- Belén: casitas y portal -->
-  <g class="silueta">
-    <rect x="720" y="112" width="34" height="42"/>
-    <path d="M720 112 Q737 90 754 112 Z"/>
-    <rect x="758" y="100" width="40" height="54"/>
-    <rect x="802" y="120" width="30" height="34"/>
-    <path d="M802 120 Q817 102 832 120 Z"/>
-    <rect x="836" y="108" width="26" height="46"/>
-    <path d="M772 154 L772 130 Q778 122 784 130 L784 154 Z" fill="#f4c542" fill-opacity=".85"/>
+    <polygon class="oro" points="790,32 795,45 808,50 795,55 790,68 785,55 772,50 785,45"/>
   </g>
 
-  <!-- Dunas del desierto a lo largo de todo el pie -->
-  <path class="silueta" d="M0 156 Q100 140 220 150 T460 148 T700 152 T940 146 T1200 152 L1200 180 L0 180 Z"/>
+  <!-- Montes de musgo -->
+  <path fill="#24492a" d="M0 118 Q90 98 170 110 Q250 126 340 152 L0 152 Z"/>
+  <path fill="#24492a" d="M660 152 Q760 122 880 116 T1200 108 L1200 152 Z"/>
+
+  <!-- Castillo de Herodes en lo alto del monte -->
+  <g transform="translate(50 108)">
+    <rect x="10" y="-34" width="90" height="34" fill="#c9a46a"/>
+    <rect x="0" y="-52" width="22" height="52" fill="#b8925a"/>
+    <rect x="88" y="-52" width="22" height="52" fill="#b8925a"/>
+    <g fill="#b8925a">
+      <rect x="0" y="-58" width="5" height="6"/><rect x="8.5" y="-58" width="5" height="6"/><rect x="17" y="-58" width="5" height="6"/>
+      <rect x="88" y="-58" width="5" height="6"/><rect x="96.5" y="-58" width="5" height="6"/><rect x="105" y="-58" width="5" height="6"/>
+      <rect x="26" y="-39" width="6" height="5"/><rect x="40" y="-39" width="6" height="5"/><rect x="54" y="-39" width="6" height="5"/><rect x="68" y="-39" width="6" height="5"/><rect x="82" y="-39" width="6" height="5"/>
+    </g>
+    <path d="M47 0 V-16 a8 8 0 0 1 16 0 V0 Z" fill="#3a2614"/>
+    <rect class="luz ventana" x="8" y="-40" width="6" height="9"/>
+    <rect class="luz ventana" x="96" y="-40" width="6" height="9"/>
+  </g>
+
+  <!-- Casitas bajando por la ladera -->
+  <use href="#casa-teja" transform="translate(170 118) scale(.8)"/>
+  <use href="#casa-azotea" transform="translate(214 128) scale(.8)"/>
+  <use href="#casa-teja" transform="translate(255 139) scale(.8)"/>
+
+  <!-- Belén: casas del fondo, en el monte -->
+  <use href="#casa-azotea" transform="translate(880 120) scale(.8)"/>
+  <use href="#casa-teja" transform="translate(918 119) scale(.8)"/>
+  <use href="#casa-azotea" transform="translate(965 117) scale(.85)"/>
+  <use href="#casa-teja" transform="translate(1010 116) scale(.8)"/>
+  <use href="#casa-azotea" transform="translate(1055 114) scale(.8)"/>
+  <use href="#casa-teja" transform="translate(1100 112) scale(.8)"/>
+  <use href="#casa-azotea" transform="translate(1150 110) scale(.8)"/>
+
+  <!-- Suelo de musgo, camino de serrín y río de papel de plata -->
+  <rect y="150" width="1200" height="30" fill="#2f5d34"/>
+  <path fill="#d8b98a" d="M0 151 Q300 147 600 151 T1200 151 L1200 157 Q900 160 600 157 T0 157 Z"/>
+  <path fill="#4f93c4" d="M0 168 Q150 160 300 170 T600 168 T900 171 T1200 166 L1200 180 L0 180 Z"/>
+  <g stroke="#e8f4ff" stroke-width="1.5" stroke-linecap="round" opacity=".8">
+    <line x1="60" y1="171" x2="80" y2="170"/>
+    <line x1="240" y1="173" x2="262" y2="174"/>
+    <line x1="430" y1="172" x2="452" y2="171"/>
+    <line x1="640" y1="173" x2="660" y2="174"/>
+    <line x1="850" y1="174" x2="872" y2="174"/>
+    <line x1="1060" y1="171" x2="1082" y2="170"/>
+  </g>
+
+  <!-- Belén: casas de delante -->
+  <use href="#casa-teja" transform="translate(672 152)"/>
+  <use href="#palmera" transform="translate(728 152)"/>
+
+  <!-- Portal de Belén bajo la estrella -->
+  <g transform="translate(745 152)">
+    <ellipse cx="45" cy="-22" rx="38" ry="26" fill="url(#luzPortal)"/>
+    <rect class="madera" x="4" y="-50" width="6" height="50"/>
+    <rect class="madera" x="80" y="-50" width="6" height="50"/>
+    <polygon points="-6,-48 45,-66 96,-48 90,-44 45,-60 0,-44" fill="#c8a24a"/>
+    <!-- María, el Niño y San José -->
+    <path d="M24 0 L30 -22 L36 0 Z" fill="#3d6db5"/>
+    <circle cx="30" cy="-24" r="3.5" fill="#f1c9a0"/>
+    <rect x="39" y="-7" width="14" height="7" fill="#8b5a2b"/>
+    <circle cx="46" cy="-9" r="3" fill="#f1c9a0"/>
+    <path d="M56 0 L62 -24 L68 0 Z" fill="#8b5a2b"/>
+    <circle cx="62" cy="-26" r="3.5" fill="#f1c9a0"/>
+    <line x1="71" y1="0" x2="71" y2="-30" stroke="#6b4a2b" stroke-width="2"/>
+  </g>
+
+  <use href="#palmera" transform="translate(850 152)"/>
+  <use href="#casa-azotea" transform="translate(868 152)"/>
+  <use href="#casa-teja" transform="translate(912 152)"/>
+  <use href="#casa-azotea" transform="translate(960 152) scale(1.1)"/>
+  <use href="#casa-teja" transform="translate(1010 152)"/>
+  <use href="#palmera" transform="translate(1062 152)"/>
+  <use href="#casa-azotea" transform="translate(1080 152)"/>
+  <use href="#casa-teja" transform="translate(1124 152)"/>
+  <use href="#casa-azotea" transform="translate(1168 152)"/>
 
   <!-- Melchor, Gaspar y Baltasar camino de Belén -->
   <g transform="translate(340 72)"><g class="camello"><use href="#rey-camello"/></g></g>
