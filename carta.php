@@ -67,6 +67,7 @@ if ($accion === 'guardar') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi carta - Carta a los Reyes Magos</title>
     <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>

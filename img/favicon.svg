@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 16 150 150">
+  <!-- Icono de la pestaña: Rey Mago (vectorizado a partir de img/reyMago.png, sin fondo) -->
+
+  <!-- Cara -->
+  <path d="M23 80 H81 V112 Q52 128 23 112 Z" fill="#fecda9"/>
+
+  <!-- Barba y patillas -->
+  <path d="M20 80 H27 V104 Q52 122 77 104 V80 H84 Q95 108 91 130 Q85 150 63 156 L52 165 L41 156 Q19 150 13 130 Q9 108 20 80 Z" fill="#d15600"/>
+
+  <!-- Orejas -->
+  <circle cx="19" cy="100" r="7" fill="#f5a77c"/>
+  <circle cx="85" cy="100" r="7" fill="#f5a77c"/>
+
+  <!-- Bigote y boca -->
+  <path d="M28 114 Q32 104 44 108 Q52 102 60 108 Q72 104 76 114 Q70 124 60 120 Q52 126 44 120 Q34 124 28 114 Z" fill="#f07020"/>
+  <path d="M48 124 L52 118 L56 124 Z" fill="#fecda9"/>
+
+  <!-- Cejas -->
+  <path d="M31 91 Q37 85 44 89" stroke="#e0661a" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M60 89 Q67 85 73 91" stroke="#e0661a" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Ojos -->
+  <circle cx="38" cy="97" r="4.5" fill="#1d1d1d"/>
+  <circle cx="66" cy="97" r="4.5" fill="#1d1d1d"/>
+  <circle cx="39.5" cy="95.5" r="1.4" fill="#fff"/>
+  <circle cx="67.5" cy="95.5" r="1.4" fill="#fff"/>
+
+  <!-- Nariz -->
+  <ellipse cx="52" cy="105" rx="6" ry="5" fill="#f5a77c"/>
+
+  <!-- Corona dorada con joyas -->
+  <polygon points="21,82 3,30 16,38 27,26 40,36 52,26 64,36 76,26 88,38 99,30 85,82" fill="#f5c400"/>
+  <g fill="#f5c400">
+    <circle cx="3" cy="26" r="5"/>
+    <circle cx="27" cy="22" r="5"/>
+    <circle cx="52" cy="22" r="5"/>
+    <circle cx="76" cy="22" r="5"/>
+    <circle cx="99" cy="26" r="5"/>
+  </g>
+  <g fill="#a90200">
+    <ellipse cx="52" cy="50" rx="4.5" ry="7.5"/>
+    <ellipse cx="27" cy="52" rx="3" ry="5"/>
+    <ellipse cx="77" cy="52" rx="3" ry="5"/>
+  </g>
+</svg>
